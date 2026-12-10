@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IframeThing — Mini Browser</title>
+<style>
+:root{color-scheme:dark;font:15px system-ui,sans-serif;background:#111827;color:#e5e7eb}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px}
+.app{width:min(1100px,100%);height:min(760px,90vh);min-height:420px;background:#1f2937;border:1px solid #374151;border-radius:14px;overflow:hidden;box-shadow:0 20px 70px #0008;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:7px;padding:10px;background:#111827;border-bottom:1px solid #374151}
+button,input{font:inherit;border:1px solid #4b5563;border-radius:7px;padding:9px;background:#273449;color:#f9fafb}
+button{cursor:pointer}button:hover{background:#3b4b63}button:disabled{opacity:.4;cursor:default}
+#address{flex:1;min-width:80px}
+.tabs{display:flex;gap:6px;padding:8px 10px;background:#182232;border-bottom:1px solid #374151}
+.tab{padding:6px 12px;border-radius:7px;background:#273449}
+.stage{position:relative;flex:1;background:#fff;min-height:0}
+iframe{width:100%;height:100%;border:0;background:white}
+.notice{position:absolute;inset:0;display:none;place-content:center;text-align:center;padding:30px;background:#f8fafc;color:#172033}
+.notice.show{display:grid}.notice p{max-width:560px;line-height:1.5}.notice button{margin:5px}
+.foot{padding:8px 12px;background:#111827;color:#9ca3af;font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:600px){.app{height:94vh}.top{flex-wrap:wrap}#address{order:2;flex-basis:100%}}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="top">
+    <button id="back" title="Back">←</button><button id="forward" title="Forward">→</button><button id="reload" title="Reload">↻</button>
+    <input id="address" type="url" autocomplete="url" spellcheck="false" placeholder="Enter a website, e.g. https://example.com">
+    <button id="go">Go</button><button id="newtab" title="Open in new tab">↗</button>
+  </div>
+  <div class="tabs"><span class="tab">🌐 IframeThing</span><span id="state" style="align-self:center;color:#9ca3af;font-size:12px">Ready</span></div>
+  <section class="stage">
+    <iframe id="view" title="Website preview" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; autoplay; picture-in-picture"></iframe>
+    <div class="notice" id="notice">
+      <div><h2>This site may not allow iframe previews</h2>
+      <p>Some websites block being displayed inside another page. IframeThing cannot override that browser security rule. You can still open the address in a normal tab.</p>
+      <button id="openNotice">Open website in new tab ↗</button><button id="tryAgain">Try again</button></div>
+    </div>
+  </section>
+  <footer class="foot"><span>IframeThing · Simple website preview</span><span>Some websites block embedding; this tool does not bypass those restrictions.</span></footer>
+</main>
+<script>
+(()=> {
+ const frame=document.querySelector('#view'), address=document.querySelector('#address'), notice=document.querySelector('#notice'), state=document.querySelector('#state');
+ let current='';
+ const normalize=value=>{let v=value.trim();if(!v)throw Error('Enter a website address.');if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(v))v='https://'+v;const u=new URL(v);if(!['http:','https:'].includes(u.protocol))throw Error('Only http and https addresses are supported.');return u.href};
+ function load(){try{current=normalize(address.value);address.value=current;notice.classList.remove('show');frame.hidden=false;state.textContent='Loading preview…';frame.src=current}catch(e){state.textContent=e.message;address.focus()}}
+ document.querySelector('#go').addEventListener('click',load);
+ address.addEventListener('keydown',e=>{if(e.key==='Enter')load()});
+ document.querySelector('#reload').addEventListener('click',()=>{if(current){notice.classList.remove('show');frame.src=current}});
+ document.querySelector('#back').addEventListener('click',()=>{try{frame.contentWindow.history.back()}catch{}});
+ document.querySelector('#forward').addEventListener('click',()=>{try{frame.contentWindow.history.forward()}catch{}});
+ const open=()=>{if(current)window.open(current,'_blank','noopener,noreferrer')};
+ document.querySelector('#newtab').addEventListener('click',open);
+ document.querySelector('#openNotice').addEventListener('click',open);
+ document.querySelector('#tryAgain').addEventListener('click',()=>{if(current)frame.src=current});
+ frame.addEventListener('load',()=>{state.textContent='Preview loaded (the site may still show its own frame-block message)';});
+ frame.addEventListener('error',()=>{state.textContent='The preview could not load';notice.classList.add('show')});
+})();
+</script>
+</body>
+</html>
