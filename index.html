@@ -31,7 +31,7 @@ iframe{width:100%;height:100%;border:0;background:white}
   </div>
   <div class="tabs"><span class="tab">🌐 IframeThing</span><button id="testWorker" type="button">Test Worker</button><button id="demoPreview" type="button">Try demo</button><span id="workerState" style="align-self:center;color:#9ca3af;font-size:12px">Worker: not checked</span><span id="state" style="align-self:center;color:#9ca3af;font-size:12px;margin-left:auto">Ready</span></div>
   <section class="stage">
-    <iframe id="view" title="Website preview" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    <iframe id="view" title="Website preview" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; autoplay; encrypted-media; picture-in-picture; pointer-lock" allowfullscreen></iframe>
     <div class="notice" id="notice">
       <div><h2>Having trouble showing this website?</h2>
       <p>Some websites explicitly block iframe embedding. The browser enforces those rules, and IframeThing cannot override them. A blank preview does not always reveal the exact reason.</p>
@@ -39,7 +39,7 @@ iframe{width:100%;height:100%;border:0;background:white}
       <button id="openNotice">Open website in new tab ↗</button><button id="tryAgain">Try again</button><button id="closeNotice">Close help</button></div>
     </div>
   </section>
-  <footer class="foot"><span>IframeThing · Simple website preview</span><span>Some websites block embedding; this tool does not bypass those restrictions.</span></footer>
+  <footer class="foot"><span>IframeThing · Simple website preview</span><span>Pointer lock is available when the browser and embedded site permit it. Press Esc to release it.</span></footer>
 </main>
 <script>
 (()=> {
