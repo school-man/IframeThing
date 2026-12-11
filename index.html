@@ -90,10 +90,10 @@ iframe{width:100%;height:100%;border:0;background:white}
        address.value=loadedUrl;
        state.textContent='Your IframeThing page loaded successfully';
      } else {
-       state.textContent='External page responded; browser protects its details';
+       state.textContent='External frame event fired; display cannot be verified';
      }
    } catch {
-     state.textContent='External page response received; contents are isolated by browser';
+     state.textContent='External frame event fired; browser hides its contents';
    }
  });
  frame.addEventListener('error',()=>{state.textContent='The preview could not load';notice.classList.add('show')});
