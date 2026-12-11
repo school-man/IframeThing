@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IframeThing preview test</title>
+<style>
+body{font:16px system-ui,sans-serif;margin:0;padding:36px;background:#eef2ff;color:#172554}
+main{max-width:650px;margin:auto;background:white;padding:28px;border-radius:16px;box-shadow:0 8px 28px #1e3a8a18}
+a,button{display:inline-block;margin:8px 8px 0 0;padding:10px 14px;border-radius:9px;background:#1d4ed8;color:white;text-decoration:none;border:0;font:inherit;cursor:pointer}
+small{color:#64748b}
+</style>
+</head>
+<body><main>
+<h1>Iframe preview is working! 🎉</h1>
+<p>This is a test page hosted by your own IframeThing Worker.</p>
+<p><strong>Test:</strong> click the next-page link, then use IframeThing's Back button.</p>
+<a href="/demo-next.html">Go to page 2 →</a>
+<button id="click">Test page JavaScript</button>
+<p id="result"><small>JavaScript test has not run yet.</small></p>
+</main>
+<script>
+document.querySelector('#click').addEventListener('click',()=>{document.querySelector('#result').textContent='JavaScript ran successfully inside the preview.'});
+</script>
+</body></html>
