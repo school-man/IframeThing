@@ -78,7 +78,7 @@ button:hover{background:#1765cc}
   const error=document.querySelector('#error');
   function cleanId(value){
     let v=value.trim();
-    const match=v.match(/[?&]cx=([^&"'\\s]+)/);
+    const match=v.match(/[?&]cx=([^&"'\s]+)/);
     if(match) v=decodeURIComponent(match[1]);
     v=v.replace(/^["']|["']$/g,'').trim();
     return v;
